@@ -1,0 +1,235 @@
+{
+  "shop": {
+    "cut": {
+      "machine_count": 2,
+      "processing_time_min": 4.0
+    },
+    "edge": {
+      "machine_count": 3,
+      "speed_multipliers": [
+        0.9,
+        1.0,
+        1.1
+      ]
+    },
+    "drill": {
+      "machine_count": 3,
+      "speed_multipliers": [
+        0.9,
+        1.0,
+        1.1
+      ]
+    },
+    "eligibility": {
+      "probability_one_machine": 0.1,
+      "probability_two_machines": 0.3,
+      "probability_three_machines": 0.6
+    }
+  },
+  "motherboard": {
+    "length_mm": 2440.0,
+    "width_mm": 1220.0,
+    "kerf_mm": 3.2,
+    "edge_margin_mm": 10.0,
+    "allow_rotation": true
+  },
+  "orders": {
+    "order_count": 24,
+    "mean_panels_per_order": 18,
+    "min_panels_per_order": 8,
+    "max_panels_per_order": 30,
+    "arrival_process": "exponential"
+  },
+  "panels": {
+    "round_to_mm": 5.0,
+    "min_length_mm": 180.0,
+    "min_width_mm": 120.0,
+    "archetype_proportions": {
+      "G1": 0.25,
+      "G2": 0.25,
+      "G3": 0.25,
+      "G4": 0.25
+    },
+    "archetypes": {
+      "G1": {
+        "length_fraction": [
+          0.45,
+          0.75
+        ],
+        "width_fraction": [
+          0.12,
+          0.25
+        ]
+      },
+      "G2": {
+        "length_fraction": [
+          0.2,
+          0.4
+        ],
+        "width_fraction": [
+          0.35,
+          0.55
+        ]
+      },
+      "G3": {
+        "length_fraction": [
+          0.25,
+          0.5
+        ],
+        "width_fraction": [
+          0.2,
+          0.4
+        ]
+      },
+      "G4": {
+        "length_fraction": [
+          0.1,
+          0.25
+        ],
+        "width_fraction": [
+          0.1,
+          0.25
+        ]
+      }
+    },
+    "proposal_concentration_range": [
+      0.0,
+      1.0
+    ]
+  },
+  "processing": {
+    "edge": {
+      "base_time_min": 0.45,
+      "reference_speed_mm_per_min": 12000.0
+    },
+    "drill": {
+      "base_time_min": 0.35,
+      "time_per_hole_min": 0.055,
+      "base_holes": 8.0,
+      "min_holes": 2,
+      "max_holes": 30
+    }
+  },
+  "stage0_calibrated": {
+    "root_seed": 20260805,
+    "order_count": 24,
+    "mean_panels_per_order": 18,
+    "shop_load_targets": {
+      "A1": 0.6,
+      "A2": 0.8,
+      "A3": 0.95
+    },
+    "arrival_rate_per_min": {
+      "A1": {
+        "C1": {
+          "D1": 0.11094788531276004,
+          "D2": 0.11151336805219444,
+          "D3": 0.11080858202207707
+        },
+        "C2": {
+          "D1": 0.11068990300541022,
+          "D2": 0.11074140344221195,
+          "D3": 0.11098864678633914
+        },
+        "C3": {
+          "D1": 0.11557956328583066,
+          "D2": 0.11183568438520144,
+          "D3": 0.11573794999156077
+        }
+      },
+      "A2": {
+        "C1": {
+          "D1": 0.14793051375034671,
+          "D2": 0.14868449073625928,
+          "D3": 0.14774477602943611
+        },
+        "C2": {
+          "D1": 0.14758653734054697,
+          "D2": 0.14765520458961595,
+          "D3": 0.14798486238178554
+        },
+        "C3": {
+          "D1": 0.15410608438110757,
+          "D2": 0.14911424584693528,
+          "D3": 0.15431726665541437
+        }
+      },
+      "A3": {
+        "C1": {
+          "D1": 0.17566748507853672,
+          "D2": 0.17656283274930787,
+          "D3": 0.17544692153495536
+        },
+        "C2": {
+          "D1": 0.1752590130918995,
+          "D2": 0.17534055545016894,
+          "D3": 0.1757320240783703
+        },
+        "C3": {
+          "D1": 0.1830009752025652,
+          "D2": 0.1770731669432356,
+          "D3": 0.18325175415330455
+        }
+      }
+    },
+    "due_date_k": {
+      "B1": 5.6,
+      "B2": 2.9,
+      "B3": 1.7
+    },
+    "heterogeneity_sigma": {
+      "C1": 0.15,
+      "C2": 0.4,
+      "C3": 1.1
+    },
+    "d_definition": "formal_nci_calibrated_by_proposal_concentration",
+    "d_concentration_range": {
+      "D1": [
+        0.1,
+        0.3
+      ],
+      "D2": [
+        0.4,
+        0.6
+      ],
+      "D3": [
+        0.9,
+        1.0
+      ]
+    },
+    "d_formal_nci_median_pp": {
+      "D1": 22.906742699095226,
+      "D2": 24.100004640957135,
+      "D3": 25.738912792509378
+    }
+  },
+  "candidate_generator": {
+    "version": "stage0b-v1",
+    "motherboard_type": "standard-2440x1220",
+    "final_k": 20,
+    "raw_attempts": 160,
+    "high_budget_attempts": 1000,
+    "near_yield_pp": 2.0,
+    "broad_yield_pp": 5.0,
+    "fallback_yield_pp": 8.0,
+    "near_yield_quota": 12,
+    "grasp_rcl_sizes": [
+      3,
+      5,
+      8
+    ],
+    "candidate_rich": {
+      "min_waiting_panels": 30,
+      "min_area_multiple": 1.5
+    }
+  },
+  "config_id": "main",
+  "routing": [
+    "CUT",
+    "EDGE",
+    "DRILL"
+  ],
+  "downstream_dispatch": "EDD",
+  "due_date_formula": "release_min + due_date_k * reference_span_min",
+  "seed_namespace": "stage5_main"
+}
